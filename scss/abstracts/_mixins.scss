@@ -1,0 +1,27 @@
+@use 'sass:map';
+@use 'variables' as vars;
+
+/// Wrap rules in a mobile-first min-width media query.
+@mixin respond($bp) {
+  @if not map.has-key(vars.$breakpoints, $bp) {
+    @error 'Unknown breakpoint "#{$bp}".';
+  }
+  @media (min-width: map.get(vars.$breakpoints, $bp)) {
+    @content;
+  }
+}
+
+/// Apply a consistent keyboard focus indicator.
+@mixin focus-ring($color: var(--focus-ring-color, #2563eb)) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+/// Truncate overflowing single-line text with an ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

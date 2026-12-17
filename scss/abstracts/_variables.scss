@@ -1,0 +1,83 @@
+// Compile-time Sass variables and maps.
+// Use Sass variables for static build-time values (breakpoints, utility scales).
+// Use CSS custom properties (in themes/_tokens.scss) for runtime/theme values.
+
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px
+);
+
+$spacing-scale: (
+  '1': 0.25rem,
+  '2': 0.5rem,
+  '3': 0.75rem,
+  '4': 1rem,
+  '5': 1.5rem,
+  '6': 2rem,
+  '8': 3rem
+);
+
+// Button variants mapped to runtime CSS custom properties
+$button-variants: (
+  'primary': (
+    'bg': var(--color-primary),
+    'color': var(--color-on-primary),
+    'border': var(--color-primary),
+    'hover-bg': var(--color-primary-hover)
+  ),
+  'secondary': (
+    'bg': var(--color-secondary),
+    'color': var(--color-on-primary),
+    'border': var(--color-secondary),
+    'hover-bg': var(--color-secondary-hover)
+  ),
+  'outline': (
+    'bg': transparent,
+    'color': var(--color-primary),
+    'border': var(--color-primary),
+    'hover-bg': var(--color-primary-soft)
+  ),
+  'ghost': (
+    'bg': transparent,
+    'color': var(--color-text),
+    'border': transparent,
+    'hover-bg': var(--color-surface-alt)
+  ),
+  'danger': (
+    'bg': var(--color-danger),
+    'color': var(--color-on-primary),
+    'border': var(--color-danger),
+    'hover-bg': var(--color-danger-hover)
+  ),
+  'success': (
+    'bg': var(--color-success),
+    'color': var(--color-on-primary),
+    'border': var(--color-success),
+    'hover-bg': var(--color-success-hover)
+  )
+);
+
+// Alert status variants mapped to runtime tokens
+$alert-variants: (
+  'info': (
+    'bg': var(--color-info-soft),
+    'border': var(--color-info),
+    'text': var(--color-info-text)
+  ),
+  'success': (
+    'bg': var(--color-success-soft),
+    'border': var(--color-success),
+    'text': var(--color-success-text)
+  ),
+  'warning': (
+    'bg': var(--color-warning-soft),
+    'border': var(--color-warning),
+    'text': var(--color-warning-text)
+  ),
+  'danger': (
+    'bg': var(--color-danger-soft),
+    'border': var(--color-danger),
+    'text': var(--color-danger-text)
+  )
+);

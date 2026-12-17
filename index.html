@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System &amp; Component Library</title>
+  <link rel="stylesheet" href="dist/design-system.css">
+  <script src="js/theme.js"></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body>
+  <div id="docs-backdrop" class="docs-backdrop"></div>
+
+  <div class="docs-app">
+    <aside id="docs-sidebar" class="docs-sidebar" aria-label="Sidebar navigation">
+      <div class="docs-sidebar__header">
+        <span class="docs-sidebar__brand">Design System</span>
+        <button type="button" id="sidebar-close" class="ds-btn ds-btn--ghost ds-btn--sm docs-sidebar__close" aria-label="Close navigation">&times;</button>
+      </div>
+      <nav class="docs-nav" aria-label="Documentation sections">
+        <a class="docs-nav__link is-active" href="#tokens">Design Tokens</a>
+        <a class="docs-nav__link" href="#typography">Typography</a>
+        <a class="docs-nav__link" href="#buttons">Buttons</a>
+        <a class="docs-nav__link" href="#forms">Forms</a>
+        <a class="docs-nav__link" href="#cards">Cards &amp; Container Queries</a>
+        <a class="docs-nav__link" href="#feedback">Feedback &amp; Modal</a>
+        <a class="docs-nav__link" href="#architecture">Architecture &amp; Isolation</a>
+      </nav>
+      <div class="docs-sidebar__footer">
+        <a href="demo.html" class="docs-nav__link">Multi-Page Demo &rarr;</a>
+      </div>
+    </aside>
+
+    <header class="docs-topbar">
+      <div class="docs-topbar__left">
+        <button type="button" id="sidebar-toggle" class="ds-btn ds-btn--ghost ds-btn--sm docs-menu-btn" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+        <span class="docs-topbar__title">Component Docs</span>
+      </div>
+      <div class="docs-topbar__actions">
+        <button type="button" id="theme-reset" class="ds-btn ds-btn--outline ds-btn--sm">System</button>
+        <button type="button" id="theme-toggle" class="ds-btn ds-btn--outline ds-btn--sm" aria-label="Toggle color theme" title="Switch to dark mode">&#127769;</button>
+      </div>
+    </header>
+
+    <main class="docs-main">
+      <!-- 1. Design Tokens -->
+      <section id="tokens" class="docs-section">
+        <h2>1. Design Tokens</h2>
+        <p class="ds-muted">Centralized CSS custom properties in <code>scss/themes/_tokens.scss</code> for colors, spacing, radius, and shadows.</p>
+
+        <div class="docs-preview ds-stack">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Preview</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--color-primary</code></td>
+                <td><span class="docs-swatch" style="background: var(--color-primary)"></span>Primary</td>
+                <td>Primary buttons, links, focus ring</td>
+              </tr>
+              <tr>
+                <td><code>--color-secondary</code></td>
+                <td><span class="docs-swatch" style="background: var(--color-secondary)"></span>Secondary</td>
+                <td>Secondary actions, subtle text</td>
+              </tr>
+              <tr>
+                <td><code>--color-accent</code></td>
+                <td><span class="docs-swatch" style="background: var(--color-accent)"></span>Accent</td>
+                <td>Highlights and accents</td>
+              </tr>
+              <tr>
+                <td><code>--color-bg</code> / <code>--color-surface</code></td>
+                <td>
+                  <span class="docs-swatch" style="background: var(--color-bg)"></span>
+                  <span class="docs-swatch" style="background: var(--color-surface)"></span>
+                </td>
+                <td>Page background and card/input surfaces</td>
+              </tr>
+              <tr>
+                <td><code>--color-success</code> / <code>--color-warning</code></td>
+                <td>
+                  <span class="docs-swatch" style="background: var(--color-success)"></span>
+                  <span class="docs-swatch" style="background: var(--color-warning)"></span>
+                </td>
+                <td>Success and warning states</td>
+              </tr>
+              <tr>
+                <td><code>--color-danger</code> / <code>--color-info</code></td>
+                <td>
+                  <span class="docs-swatch" style="background: var(--color-danger)"></span>
+                  <span class="docs-swatch" style="background: var(--color-info)"></span>
+                </td>
+                <td>Error/danger and info states</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="ds-cluster">
+            <span class="ds-label">Runtime Variable Update:</span>
+            <button type="button" class="ds-btn ds-btn--outline ds-btn--sm" data-primary-color="#2563eb" data-primary-hover="#1d4ed8">Blue (Default)</button>
+            <button type="button" class="ds-btn ds-btn--outline ds-btn--sm" data-primary-color="#0d9488" data-primary-hover="#0f766e">Teal</button>
+            <button type="button" class="ds-btn ds-btn--outline ds-btn--sm" data-primary-color="#4f46e5" data-primary-hover="#4338ca">Indigo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Typography -->
+      <section id="typography" class="docs-section">
+        <h2>2. Typography Scale</h2>
+        <p class="ds-muted">Consistent scale using <code>--text-xs</code> through <code>--text-3xl</code>.</p>
+
+        <div class="docs-preview ds-stack">
+          <h1 class="ds-h1">Heading 1 (<code>.ds-h1</code>)</h1>
+          <h2 class="ds-h2">Heading 2 (<code>.ds-h2</code>)</h2>
+          <h3 class="ds-h3">Heading 3 (<code>.ds-h3</code>)</h3>
+          <h4 class="ds-h4">Heading 4 (<code>.ds-h4</code>)</h4>
+          <p class="ds-body">Body text (<code>.ds-body</code>): Standard paragraph copy for readable interfaces.</p>
+          <p><span class="ds-label">Label (<code>.ds-label</code>)</span> &middot; <span class="ds-caption">Caption (<code>.ds-caption</code>)</span> &middot; <span class="ds-muted">Muted text (<code>.ds-muted</code>)</span></p>
+          <p><a href="#typography" class="ds-link">Inline link (<code>.ds-link</code>)</a></p>
+          <blockquote class="ds-blockquote">Blockquote (<code>.ds-blockquote</code>): Design tokens keep every page aligned.</blockquote>
+        </div>
+      </section>
+
+      <!-- 3. Buttons -->
+      <section id="buttons" class="docs-section">
+        <h2>3. Buttons</h2>
+        <p class="ds-muted">BEM base <code>.ds-btn</code> with variant and size modifiers generated via Sass map + <code>@each</code>.</p>
+
+        <div class="docs-preview ds-stack">
+          <div class="ds-cluster">
+            <button type="button" class="ds-btn ds-btn--primary">Primary</button>
+            <button type="button" class="ds-btn ds-btn--secondary">Secondary</button>
+            <button type="button" class="ds-btn ds-btn--outline">Outline</button>
+            <button type="button" class="ds-btn ds-btn--ghost">Ghost</button>
+            <button type="button" class="ds-btn ds-btn--danger">Danger</button>
+            <button type="button" class="ds-btn ds-btn--success">Success</button>
+          </div>
+
+          <div class="ds-cluster">
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Small</button>
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--md">Medium</button>
+            <button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Large</button>
+            <button type="button" class="ds-btn ds-btn--primary" disabled>Disabled</button>
+            <button type="button" class="ds-btn ds-btn--secondary is-loading" aria-busy="true">Loading</button>
+            <button type="button" id="loading-demo-btn" class="ds-btn ds-btn--outline">Simulate Save</button>
+          </div>
+        </div>
+
+        <pre class="docs-code"><code>&lt;button class="ds-btn ds-btn--primary"&gt;Save&lt;/button&gt;
+&lt;button class="ds-btn ds-btn--outline ds-btn--sm"&gt;Cancel&lt;/button&gt;
+&lt;button class="ds-btn ds-btn--primary is-loading" aria-busy="true"&gt;Saving&lt;/button&gt;</code></pre>
+      </section>
+
+      <!-- 4. Forms -->
+      <section id="forms" class="docs-section">
+        <h2>4. Form Components</h2>
+        <p class="ds-muted">Inputs, textareas, selects, checkboxes, radios, toggles, and validation states.</p>
+
+        <form class="docs-preview ds-grid ds-grid--2" onsubmit="return false;">
+          <div class="ds-field">
+            <label class="ds-field__label" for="f-name">Full Name (Text)</label>
+            <input id="f-name" type="text" class="ds-input" placeholder="Ali Raza">
+            <span class="ds-field__hint">Class: <code>.ds-input</code></span>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-field__label" for="f-email">Email (Valid State)</label>
+            <input id="f-email" type="email" class="ds-input is-valid" value="ali@example.com">
+            <span class="ds-field__success">Email looks good. (<code>.is-valid</code>)</span>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-field__label" for="f-pass">Password (Invalid State)</label>
+            <input id="f-pass" type="password" class="ds-input is-invalid" value="123">
+            <span class="ds-field__error">Use at least 8 characters. (<code>.is-invalid</code>)</span>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-field__label" for="f-role">Role (Select)</label>
+            <select id="f-role" class="ds-select">
+              <option>Frontend Developer</option>
+              <option>UI Designer</option>
+              <option>QA Engineer</option>
+            </select>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-field__label" for="f-bio">Bio (Textarea)</label>
+            <textarea id="f-bio" class="ds-textarea" placeholder="Short bio..."></textarea>
+          </div>
+
+          <div class="ds-stack">
+            <label class="ds-check">
+              <input type="checkbox" class="ds-check__input" checked>
+              <span>Accept terms (<code>.ds-check</code>)</span>
+            </label>
+
+            <div class="ds-cluster">
+              <label class="ds-check">
+                <input type="radio" name="plan" class="ds-check__input" checked>
+                <span>Monthly</span>
+              </label>
+              <label class="ds-check">
+                <input type="radio" name="plan" class="ds-check__input">
+                <span>Yearly</span>
+              </label>
+            </div>
+
+            <label class="ds-switch">
+              <input type="checkbox" class="ds-switch__input" checked>
+              <span>Email notifications (<code>.ds-switch</code>)</span>
+            </label>
+
+            <div class="ds-field">
+              <input type="text" class="ds-input" value="Disabled input" disabled>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- 5. Cards & Container Queries -->
+      <section id="cards" class="docs-section">
+        <h2>5. Cards &amp; Responsive Behavior</h2>
+        <p class="ds-muted">Cards use <code>@container card (min-width: 340px)</code> inside <code>.ds-card-container</code>. Page grids use <code>@media</code> breakpoints.</p>
+
+        <div class="ds-cluster">
+          <button type="button" id="toggle-container-width" class="ds-btn ds-btn--outline ds-btn--sm">Test Narrow Container (290px)</button>
+        </div>
+
+        <div class="ds-grid ds-grid--2">
+          <!-- Basic Card -->
+          <article class="ds-card">
+            <header class="ds-card__header">
+              <h3 class="ds-card__title">Basic Card</h3>
+              <span class="ds-badge ds-badge--primary">.ds-card</span>
+            </header>
+            <div class="ds-card__body">
+              <p class="ds-body">Reusable card with header, body, and footer slots.</p>
+            </div>
+            <footer class="ds-card__footer">
+              <span class="ds-caption">Updated today</span>
+              <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm">View</button>
+            </footer>
+          </article>
+
+          <!-- Profile Card (Container Query) -->
+          <div id="container-demo-box" class="ds-card-container" style="transition: max-width 200ms ease;">
+            <article class="ds-card">
+              <header class="ds-card__header">
+                <h3 class="ds-card__title">Profile Card</h3>
+                <span class="ds-badge">@container</span>
+              </header>
+              <div class="ds-card__body">
+                <div class="ds-profile">
+                  <div class="ds-profile__avatar">AR</div>
+                  <div class="ds-profile__meta">
+                    <strong>Ali Raza</strong>
+                    <span class="ds-caption">UI Engineer &middot; Lahore</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="ds-card__footer">
+                <span class="ds-caption">Adapts at 340px container width</span>
+              </footer>
+            </article>
+          </div>
+
+          <!-- Stats Card -->
+          <article class="ds-card">
+            <div class="ds-card__body ds-stat">
+              <span class="ds-stat__label">Monthly Active Users</span>
+              <span class="ds-stat__value">1,240</span>
+              <span class="ds-stat__trend ds-stat__trend--up">+12.4% vs last month</span>
+            </div>
+          </article>
+
+          <!-- Pricing Card -->
+          <article class="ds-card ds-card--featured">
+            <header class="ds-card__header">
+              <h3 class="ds-card__title">Pro Plan</h3>
+              <span class="ds-badge ds-badge--success">Popular</span>
+            </header>
+            <div class="ds-card__body ds-pricing">
+              <div class="ds-pricing__price">$19 <span>/ month</span></div>
+              <ul class="ds-pricing__list">
+                <li>Unlimited projects</li>
+                <li>Shared token library</li>
+                <li>Email support</li>
+              </ul>
+            </div>
+            <footer class="ds-card__footer">
+              <button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Choose Plan</button>
+            </footer>
+          </article>
+        </div>
+
+        <div class="docs-preview ds-stack">
+          <strong>When to use <code>@container</code> vs <code>@media</code>:</strong>
+          <p class="ds-caption">Use <code>@container</code> for reusable components (like cards or sidebars) that may sit in either a narrow column or a wide grid. Use <code>@media</code> for page-level layouts, global navigation breakpoints, and user preferences like <code>prefers-color-scheme</code> or <code>prefers-reduced-motion</code>.</p>
+        </div>
+      </section>
+
+      <!-- 6. Feedback & Modal -->
+      <section id="feedback" class="docs-section">
+        <h2>6. Alerts, Badges, Progress, Tooltip &amp; Modal</h2>
+
+        <div class="docs-preview ds-stack">
+          <div class="ds-alert ds-alert--info">
+            <div class="ds-alert__title">Info (<code>.ds-alert--info</code>)</div>
+            Tokens updated in <code>_tokens.scss</code>.
+          </div>
+          <div class="ds-alert ds-alert--success">
+            <div class="ds-alert__title">Success (<code>.ds-alert--success</code>)</div>
+            Build completed cleanly.
+          </div>
+          <div class="ds-alert ds-alert--warning">
+            <div class="ds-alert__title">Warning (<code>.ds-alert--warning</code>)</div>
+            Password expires in 3 days.
+          </div>
+          <div class="ds-alert ds-alert--danger">
+            <div class="ds-alert__title">Danger (<code>.ds-alert--danger</code>)</div>
+            Unable to save changes.
+          </div>
+
+          <div class="ds-cluster">
+            <span class="ds-badge">Neutral</span>
+            <span class="ds-badge ds-badge--primary">Primary</span>
+            <span class="ds-badge ds-badge--success">Active</span>
+            <span class="ds-badge ds-badge--warning">Pending</span>
+            <span class="ds-badge ds-badge--danger">Error</span>
+
+            <span class="ds-badge-wrap">
+              <button type="button" class="ds-btn ds-btn--outline ds-btn--sm">Inbox</button>
+              <span class="ds-badge-wrap__count">4</span>
+            </span>
+
+            <span class="ds-tooltip" data-tooltip="Hover or focus tooltip">
+              <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm">Hover Tooltip</button>
+            </span>
+
+            <button type="button" id="open-modal-btn" class="ds-btn ds-btn--primary ds-btn--sm">Open Modal</button>
+          </div>
+
+          <div class="ds-stack">
+            <span class="ds-caption">Progress Bar (<code>.ds-progress</code> with <code>--progress: 70%</code>)</span>
+            <div class="ds-progress" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__bar" style="--progress: 70%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Architecture & Isolation -->
+      <section id="architecture" class="docs-section">
+        <h2>7. Architecture, Layers &amp; Component Isolation</h2>
+        <div class="docs-preview ds-stack">
+          <p class="ds-body"><strong>Cascade Layers:</strong> <code>@layer reset, base, layout, components, utilities;</code> sits at line 1 of the compiled CSS to prevent specificity conflicts without <code>!important</code>.</p>
+          <p class="ds-body"><strong>Sass vs CSS Variables:</strong> Sass variables handle compile-time maps (<code>$breakpoints</code>, <code>$spacing-scale</code>); CSS custom properties handle runtime theming and live updates.</p>
+          <p class="ds-body"><strong>CSS Modules vs Shadow DOM:</strong> CSS Modules scope class names at build time (e.g. <code>.card_a1b2c</code>), while Shadow DOM isolates styles at runtime while still inheriting CSS custom properties:</p>
+
+          <ds-callout>
+            <span slot="title">Isolated Shadow DOM Widget (&lt;ds-callout&gt;)</span>
+            Global rules do not leak inside this component, yet it automatically reads <code>--color-primary</code> and switches with Light/Dark mode.
+          </ds-callout>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Dialog Modal -->
+  <dialog id="demo-modal" class="ds-modal" aria-labelledby="modal-title">
+    <header class="ds-modal__header">
+      <h3 id="modal-title" class="ds-card__title">Confirm Action</h3>
+      <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm" data-close-modal aria-label="Close">&times;</button>
+    </header>
+    <div class="ds-modal__body">
+      <p class="ds-body">This modal uses native <code>&lt;dialog&gt;</code>, <code>@starting-style</code> entry transitions, and <code>@supports</code> backdrop blur.</p>
+    </div>
+    <footer class="ds-modal__footer">
+      <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm" data-close-modal>Cancel</button>
+      <button type="button" class="ds-btn ds-btn--primary ds-btn--sm" data-close-modal>Confirm</button>
+    </footer>
+  </dialog>
+</body>
+</html>

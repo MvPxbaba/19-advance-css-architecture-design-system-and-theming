@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+@layer utilities {
+  @each $key, $val in $spacing-scale {
+    .ds-mt-#{$key} {
+      margin-top: $val;
+    }
+
+    .ds-mb-#{$key} {
+      margin-bottom: $val;
+    }
+  }
+
+  .ds-truncate {
+    @include truncate;
+  }
+
+  .ds-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

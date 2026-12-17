@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Page Demo - Account Settings</title>
+  <link rel="stylesheet" href="dist/design-system.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="docs-header">
+    <div class="ds-container docs-header__inner">
+      <span class="docs-header__title">Account Settings</span>
+      <div class="docs-header__actions">
+        <a href="index.html" class="ds-btn ds-btn--ghost ds-btn--sm">&larr; Docs</a>
+        <button type="button" id="theme-toggle" class="ds-btn ds-btn--outline ds-btn--sm" aria-label="Toggle color theme" title="Switch to dark mode">&#127769;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ds-container ds-mt-6 ds-mb-8 ds-stack" style="max-width: 44rem;">
+    <div class="ds-alert ds-alert--info">
+      This second page shares the exact same <code>dist/design-system.css</code> and persisted theme state.
+    </div>
+
+    <article class="ds-card">
+      <header class="ds-card__header">
+        <h1 class="ds-card__title">Profile Settings</h1>
+        <span class="ds-badge ds-badge--success">Synced</span>
+      </header>
+      <form class="ds-card__body ds-stack" onsubmit="return false;">
+        <div class="ds-field">
+          <label class="ds-field__label" for="p-name">Display Name</label>
+          <input id="p-name" type="text" class="ds-input" value="Ali Raza">
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label" for="p-email">Email</label>
+          <input id="p-email" type="email" class="ds-input" value="ali@example.com">
+        </div>
+        <label class="ds-switch">
+          <input type="checkbox" class="ds-switch__input" checked>
+          <span>Receive weekly summary</span>
+        </label>
+      </form>
+      <footer class="ds-card__footer">
+        <span class="ds-caption">Consistent tokens across pages</span>
+        <button type="button" class="ds-btn ds-btn--primary ds-btn--sm">Save Changes</button>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as vars;
+
+/// Convert a pixel value to rem based on a 16px root size.
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+/// Look up a spacing token value from the compile-time spacing scale.
+@function space($key) {
+  @if not map.has-key(vars.$spacing-scale, $key) {
+    @error 'Unknown spacing key "#{$key}" in $spacing-scale.';
+  }
+  @return map.get(vars.$spacing-scale, $key);
+}

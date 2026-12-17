@@ -1,0 +1,17 @@
+// Shared placeholders extended across components to avoid duplicate base rules.
+
+%control-base {
+  font-family: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+%surface-card {
+  background-color: var(--card-bg, var(--color-surface));
+  border: 1px solid var(--card-border, var(--color-border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}

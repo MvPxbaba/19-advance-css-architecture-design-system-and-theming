@@ -1,0 +1,17 @@
+// 1. Cascade layer order declared first in compiled output
+@use 'base/layers';
+
+// 2. Design tokens and theme overrides
+@use 'themes';
+
+// 3. Base reset and typography
+@use 'base';
+
+// 4. Layout containers and page shell
+@use 'layout';
+
+// 5. Reusable UI components
+@use 'components';
+
+// 6. Low-specificity utility helpers
+@use 'utilities';

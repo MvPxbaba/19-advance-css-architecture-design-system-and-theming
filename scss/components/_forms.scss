@@ -1,0 +1,136 @@
+@use '../abstracts' as *;
+
+@layer components {
+  .ds-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    &__label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    &__hint {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    &__error {
+      font-size: var(--text-xs);
+      color: var(--color-danger);
+    }
+
+    &__success {
+      font-size: var(--text-xs);
+      color: var(--color-success);
+    }
+  }
+
+  .ds-input,
+  .ds-textarea,
+  .ds-select {
+    @extend %control-base;
+    @include focus-ring;
+
+    width: 100%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    padding: var(--space-2) var(--space-3);
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    &:focus {
+      border-color: var(--color-primary);
+    }
+
+    &:disabled {
+      background-color: var(--color-surface-alt);
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    &.is-valid {
+      border-color: var(--color-success);
+    }
+
+    &.is-invalid {
+      border-color: var(--color-danger);
+    }
+  }
+
+  .ds-input,
+  .ds-select {
+    height: var(--control-md);
+  }
+
+  .ds-textarea {
+    min-height: rem(96);
+    resize: vertical;
+  }
+
+  .ds-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    cursor: pointer;
+
+    &__input {
+      width: rem(16);
+      height: rem(16);
+      accent-color: var(--color-primary);
+      cursor: pointer;
+      @include focus-ring;
+    }
+  }
+
+  .ds-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    cursor: pointer;
+
+    &__input {
+      appearance: none;
+      position: relative;
+      width: rem(40);
+      height: rem(22);
+      border-radius: var(--radius-full);
+      background-color: var(--color-border);
+      cursor: pointer;
+      transition: background-color 150ms ease;
+      @include focus-ring;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: rem(18);
+        height: rem(18);
+        border-radius: var(--radius-full);
+        background-color: var(--color-surface);
+        box-shadow: var(--shadow-sm);
+        transition: transform 150ms ease;
+      }
+
+      &:checked {
+        background-color: var(--color-primary);
+
+        &::before {
+          transform: translateX(rem(18));
+        }
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

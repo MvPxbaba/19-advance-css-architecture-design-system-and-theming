@@ -1,0 +1,14 @@
+{
+  "name": "task-19-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable CSS design system and component library",
+  "scripts": {
+    "build": "sass scss/main.scss dist/design-system.css --no-source-map",
+    "build:min": "sass scss/main.scss dist/design-system.min.css --style=compressed --no-source-map",
+    "watch": "sass --watch scss/main.scss:dist/design-system.css"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

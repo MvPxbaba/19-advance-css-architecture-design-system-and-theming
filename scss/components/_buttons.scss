@@ -1,0 +1,80 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+@layer components {
+  .ds-btn {
+    @extend %control-base;
+    @include focus-ring;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--control-md);
+    padding-inline: var(--space-4);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+
+    &:disabled,
+    &.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    &.is-loading {
+      cursor: wait;
+      pointer-events: none;
+      opacity: 0.85;
+
+      &::after {
+        content: '';
+        width: 0.9em;
+        height: 0.9em;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: var(--radius-full);
+        animation: ds-spin 0.65s linear infinite;
+      }
+    }
+  }
+
+  @each $name, $props in $button-variants {
+    .ds-btn--#{$name} {
+      background-color: map.get($props, 'bg');
+      color: map.get($props, 'color');
+      border-color: map.get($props, 'border');
+
+      &:hover:not(:disabled) {
+        background-color: map.get($props, 'hover-bg');
+      }
+    }
+  }
+
+  .ds-btn--sm {
+    height: var(--control-sm);
+    padding-inline: var(--space-3);
+    font-size: var(--text-xs);
+  }
+
+  .ds-btn--md {
+    height: var(--control-md);
+    padding-inline: var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .ds-btn--lg {
+    height: var(--control-lg);
+    padding-inline: var(--space-5);
+    font-size: var(--text-base);
+  }
+
+  @keyframes ds-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

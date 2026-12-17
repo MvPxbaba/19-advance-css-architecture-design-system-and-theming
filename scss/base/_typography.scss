@@ -1,0 +1,108 @@
+@use '../abstracts' as *;
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+  }
+
+  .ds-h1,
+  h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .ds-h2,
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .ds-h3,
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  .ds-h4,
+  h4 {
+    font-size: var(--text-lg);
+  }
+
+  .ds-h5,
+  h5 {
+    font-size: var(--text-base);
+  }
+
+  .ds-h6,
+  h6 {
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .ds-body {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+
+  .ds-label {
+    display: inline-block;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .ds-caption {
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+
+  .ds-muted {
+    color: var(--color-text-muted);
+  }
+
+  .ds-link,
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--color-primary-hover);
+    }
+
+    @include focus-ring;
+  }
+
+  .ds-blockquote,
+  blockquote {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+    font-style: italic;
+    color: var(--color-text);
+  }
+
+  .ds-code,
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.125rem 0.35rem;
+    background-color: var(--color-surface-alt);
+    border-radius: var(--radius-sm);
+  }
+}
